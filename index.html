@@ -10,9 +10,9 @@
 <meta property="og:image" content="assets/img/hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#efe6d5;--card:#f7f1e6;--sage:#9dbeb7;--line:#d8ccb6;--text:#141414;--muted:#4f4a42;--y:#e73213;--r:14px}
+:root{--bg:#f2e8dc;--card:#faf5ee;--clay:#c15334;--acid:#b6ff2e;--bone:#fff8f0;--sage:var(--clay);--line:#e0d1bf;--text:#141414;--muted:#5a4f45;--y:#a94428;--r:14px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -21,44 +21,90 @@ a{color:var(--y);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 section{padding:88px 0;border-top:1px solid var(--line)}
-section:nth-of-type(even):not(.cc){background:#e9dfcb}
+section:nth-of-type(even):not(.cc){background:#ebdfd0}
 h1,h2,h3{line-height:1.15;margin:0}
-h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:12px}
-h2 em,h1 em{font-style:normal;color:var(--y)}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.02;margin-bottom:14px}
+h2 em,h1 em{font-style:normal;color:var(--clay)}
 h3{font-size:19px;font-weight:600}
-.kicker{color:var(--y);font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.kicker{color:var(--y);font:500 13px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.kicker::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:10px;vertical-align:1px}
 .lead{color:var(--muted);max-width:680px;margin:0 0 40px}
 .muted{color:var(--muted)}
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(239,230,213,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:10;background:rgba(242,232,220,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-nav .logo{font-weight:800;color:var(--text)}
+nav .logo{font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--text)}
 nav .logo span{color:var(--y)}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
 nav ul a{color:var(--muted)}
 nav ul a:hover{color:var(--text);text-decoration:none}
-/* hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;border:0}
-.hero h1{font-size:clamp(40px,6.5vw,72px);font-weight:800;letter-spacing:-.02em}
-.hero .role{font-size:clamp(17px,2vw,20px);color:var(--muted);margin:18px 0 6px}
-.hero .tag{font-size:18px;color:var(--y);font-weight:600;margin:0 0 32px}
-.hero img{border-radius:var(--r);border:1px solid var(--line)}
+/* hero: full-bleed clay stage, cut-out portrait in the middle, text in the four corners */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:16px;min-height:clamp(540px,calc(100svh - 60px),700px);padding:32px max(20px,calc((100% - 1080px)/2)) 28px;border:0;
+  background:radial-gradient(ellipse 42% 62% at 50% 64%,#dd6b44,var(--clay));color:var(--bone);overflow:clip}
+.hero>div:not(.hstage){position:relative;z-index:1}
+.hero .kicker{color:var(--bone)}
+.htl{margin-top:clamp(12px,5vh,56px)}  /* name sits at head height */
+.hero h1{font-size:clamp(48px,6.4vw,88px);line-height:.92}
+.hero h1 em{color:var(--acid)}
+.htr{justify-self:end;align-self:start;margin-top:clamp(12px,5vh,56px)}
+.hside{font:400 clamp(26px,3.2vw,40px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}
+.hside em{font-style:normal;color:var(--acid)}
+.ptag{display:inline-block;font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:rgba(20,20,20,.35);color:var(--bone)}
+.hbl{align-self:end}
+.hbr{align-self:end;justify-self:end;text-align:right}
+.hbr .btns{justify-content:flex-end}
+.hero .tag{font-size:18px;color:var(--acid);font-weight:600;margin:0 0 14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* stage: an availability ticker runs behind the cut-out, so the body masks it */
+.hstage{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hbelt{position:absolute;left:-40px;right:-40px;top:54%;transform:rotate(-4deg);background:rgba(255,248,240,.1);color:rgba(255,248,240,.5);border-block:1px solid rgba(255,248,240,.18);overflow:hidden}
+.hbtrack{display:flex;align-items:center;width:max-content;padding:12px 0;font:400 clamp(20px,2.3vw,30px)/1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;animation:belt 45s linear infinite}
+.hbtrack i{font-style:normal;font-size:.7em}
+.hbtrack>*{margin-right:22px}  /* per-item spacing keeps both halves equal so the -50% loop is seamless */
+@keyframes belt{to{transform:translateX(-50%)}}
+.hcut{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+/* faded badge: outline rings and soft bone text, no fill */
+.pbadge{display:block;width:clamp(130px,13vw,170px);height:auto;opacity:.75}
+.pbadge circle{fill:rgba(255,248,240,.06);stroke:rgba(255,248,240,.35);stroke-width:1}
+.pbadge text{font:500 13px "JetBrains Mono",monospace;fill:var(--bone)}
+.pbadge .mid{font:400 34px Anton,Impact,sans-serif;fill:var(--acid)}
+.pbadge .spin{transform-origin:60px 60px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pbadge .spin,.hbtrack{animation:none}}
+@media (max-width:860px){  /* narrow: text sits on top of the photo instead of stacking above it */
+  .hero{display:flex;flex-direction:column;gap:10px;min-height:clamp(640px,175vw,860px);padding:28px 20px 24px}
+  .hero>div.htr{position:absolute;right:14px;top:clamp(160px,38vw,210px);margin:0}
+  .hbr{justify-self:start;text-align:left}.hbr .btns{justify-content:flex-start}
+  .hside{font-size:clamp(20px,5.4vw,30px);margin-bottom:10px}
+  .hstage{position:absolute;inset:0}
+  .hstage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,14,8,.6),transparent 32%)}
+  .hcut{height:72%}
+  .hero .tag{display:none}  /* phone: keep the bottom stack short so it stays below the face */
+  .hbl{margin-top:auto}
+  .hbl,.hbr{align-self:stretch}
+  .htl{margin-top:0}
+  .hbelt{top:50%}
+  .pbadge{width:clamp(96px,24vw,124px)}
+}
+.hero .btn{border-color:var(--bone);color:var(--bone)}
+.hero .btn.solid{background:var(--acid);border-color:var(--acid);color:var(--text)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;border:1px solid var(--y);color:var(--y)}
-.btn.solid{background:var(--y);color:#fff}
+.btn.solid{background:var(--clay);border-color:var(--clay);color:#fff}
 .btn:hover{text-decoration:none;filter:brightness(.92)}
 /* cards & grids */
 .grid{display:grid;gap:18px}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .card p{margin:8px 0 0;color:var(--muted);font-size:15px}
-.card .num{color:var(--y);font-weight:800;font-size:14px;margin-bottom:10px}
-#about .card{background:var(--sage);border-color:var(--sage);color:var(--text)}
-#about .card p{color:var(--text)}
-#about .card .num{color:var(--y);font-size:22px}
+.card .num{color:var(--y);font:500 13px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;margin-bottom:10px}
+#about .card{background:var(--clay);border-color:var(--clay);color:var(--bone)}
+#about .card p{color:var(--bone)}
+#about .card .num{color:var(--acid);font:400 40px/1 Anton,Impact,sans-serif;letter-spacing:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{font-size:12.5px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
-.chip.y{border-color:rgba(231,50,19,.45);color:var(--y)}
+.chip.y{border-color:rgba(193,83,52,.55);color:var(--y)}
 /* tools marquee */
 .marquee{display:flex;overflow:hidden;margin-top:44px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -74,20 +120,23 @@ nav ul a:hover{color:var(--text);text-decoration:none}
 .card:not(.tcard):hover{position:relative;z-index:2;transform:scale(1.1);box-shadow:0 14px 30px rgba(0,0,0,.18)}
 .btn:hover{transform:scale(1.1)}
 .belt{padding:70px 0;margin:-60px 0}  /* room above/below so a grown image is not cut off */
-/* sage cards in the lower sections, same look as the About cards */
-.tcard,.tool,.xp>div{background:var(--sage);border-color:var(--sage)}
-.tcard .who,.xp>div span,.xp>div p{color:#22302d}
+/* clay cards in the lower sections, same look as the About cards */
+.tcard,.tool,.xp>div{background:var(--clay);border-color:var(--clay);color:var(--bone)}
+.tcard .who,.xp>div span,.xp>div p{color:var(--bone)}
+.tcard blockquote::before{color:var(--acid)}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tool{padding:18px}.tool .sub{margin:0 0 4px;color:var(--y);font-weight:700}
-.tool .chip{border-color:#7fa59c;color:var(--text)}.tool .chip.y{border-color:var(--y);color:var(--y);background:#fff6}
+.tool{padding:18px}.tool .sub{margin:0 0 4px;color:var(--acid);font-weight:700}
+.tool .chip{border-color:rgba(255,248,240,.5);color:var(--bone)}.tool .chip.y{border-color:var(--acid);color:var(--acid);background:transparent}
 .xp>div{border:1px solid var(--sage);border-radius:var(--r);padding:16px 20px;margin-bottom:16px;transition:transform .25s ease,box-shadow .25s ease}
-.xp>div b{color:var(--text)}
+.xp>div b{color:var(--bone)}
 .xp>div:hover{position:relative;z-index:2;transform:scale(1.1);box-shadow:0 14px 30px rgba(0,0,0,.18)}
 @media (max-width:520px){.tools{grid-template-columns:1fr}}
 /* claude code highlight */
-.cc{background:var(--sage)}
-.cc .lead,.cc .card p{color:#22302d}
-.cc .card{background:#e3ece9;border-color:#7fa59c}
+.cc{background:var(--clay);color:var(--bone)}
+.cc .kicker,.cc h2 em{color:var(--acid)}
+.cc .lead{color:var(--bone)}
+.cc .card{background:var(--bg);border-color:var(--bg);color:var(--text)}
+.cc .card p{color:var(--muted)}
 /* projects */
 .proj{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;margin-bottom:28px}
 .proj .shot{background:#141414;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
@@ -116,7 +165,7 @@ blockquote::before{content:"\201C";display:block;color:var(--y);font-size:56px;l
 /* experience */
 .xp{border-left:2px solid var(--line);padding-left:22px}
 .xp div{position:relative;margin-bottom:26px}
-.xp div::before{content:"";position:absolute;left:-30px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--y);box-shadow:0 0 0 3px var(--sage)}
+.xp div::before{content:"";position:absolute;left:-30px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 3px var(--clay)}
 .xp b{display:block}
 .xp span{color:var(--muted);font-size:14px}
 .xp p{margin:4px 0 0;color:var(--muted);font-size:15px}
@@ -131,11 +180,11 @@ blockquote::before{content:"\201C";display:block;color:var(--y);font-size:56px;l
 .pad{display:none;justify-content:space-between}
 .pad span{display:flex;gap:10px}
 .pad button{width:52px;height:52px;border-radius:50%;border:2px solid var(--text);background:var(--card);color:var(--text);font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.pad button:active{background:var(--sage)}
-.pad .hit{background:var(--y);border-color:var(--y);color:#fff}
+.pad button:active{background:var(--acid)}
+.pad .hit{background:var(--clay);border-color:var(--clay);color:#fff}
 @media (pointer:coarse){.pad{display:flex;padding:0 16px 8px}.arena #gameBtn{top:68px}}  /* touch screens only */
 #gameBtn{position:absolute;top:8px;right:20px;padding:6px 16px;font-size:13px;cursor:pointer;font-family:inherit}
-footer{padding:28px 0;background:#141414;color:#cfc6b4;font-size:13px;text-align:center;border-top:1px solid var(--line)}
+footer{padding:28px 0;background:#141414;color:var(--bg);font-size:13px;text-align:center;border-top:1px solid var(--line)}
 @media (max-width:860px){
   nav ul{display:none}
   .hero,.proj,.tcard{grid-template-columns:1fr}
@@ -161,24 +210,36 @@ footer{padding:28px 0;background:#141414;color:#cfc6b4;font-size:13px;text-align
   </ul>
 </div></nav>
 
-<header id="top" class="wrap hero">
-  <div>
+<header id="top" class="hero">
+  <div class="htl">
     <div class="kicker">Virtual Assistant</div>
     <h1>John Michael<br><em>Ponte</em></h1>
-    <p class="role">AI Automation · CRM · Real Estate &amp; Marketing Support</p>
+  </div>
+  <div class="htr">
+    <svg class="pbadge" viewBox="0 0 120 120" role="img" aria-label="Open to remote work"><defs><path id="ring" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><circle cx="60" cy="60" r="58"/><circle class="in" cx="60" cy="60" r="33"/><g class="spin"><text><textPath href="#ring" textLength="280" lengthAdjust="spacing">OPEN TO REMOTE WORK ✦&#160;</textPath></text></g><text class="mid" x="60" y="70" text-anchor="middle">↗</text></svg>
+  </div>
+  <div class="hstage">
+    <div class="hbelt" aria-hidden="true"><div class="hbtrack"><span>Now accepting one more client</span><i>✦</i><span>4 hours a day</span><i>✦</i><span>Now accepting one more client</span><i>✦</i><span>4 hours a day</span><i>✦</i><span>Now accepting one more client</span><i>✦</i><span>4 hours a day</span><i>✦</i><span>Now accepting one more client</span><i>✦</i><span>4 hours a day</span><i>✦</i><span>Now accepting one more client</span><i>✦</i><span>4 hours a day</span><i>✦</i><span>Now accepting one more client</span><i>✦</i><span>4 hours a day</span><i>✦</i></div></div>
+    <img class="hcut" src="assets/img/hero-cutout.webp" width="900" height="1000" alt="John Michael Ponte" fetchpriority="high">
+  </div>
+  <div class="hbl">
+    <p class="hside">AI Automation,<br>CRM &amp; <em>Marketing</em><br>Support</p>
+    <span class="ptag">● Naga City, PH</span>
+  </div>
+  <div class="hbr">
+    <p class="sr">Now accepting one more client, 4 hours a day.</p>
     <p class="tag">I help your business move.</p>
     <div class="btns">
       <a class="btn solid" href="#contact">Work with me</a>
       <a class="btn" href="#automation">See my work</a>
     </div>
   </div>
-  <img src="assets/img/hero.webp" width="900" height="1000" alt="John Michael Ponte" fetchpriority="high">
 </header>
 
 <section id="about"><div class="wrap">
   <div class="kicker">About me</div>
   <h2>Systems that keep your business <em>moving</em>.</h2>
-  <p class="lead">I'm a Virtual Assistant who keeps marketing, CRM and client follow-up running so business owners can spend their time closing. I currently work as a marketing assistant for two companies, including a US construction company, and I've managed CRMs, smart plans and campaigns for real estate teams. I build automations with n8n and Claude Code, edit short-form video and design on-brand graphics. Three years as a teacher and department coordinator gave me clear communication and organization; customer service for Canadian clients made me detail-oriented and client-first.</p>
+  <p class="lead">I'm a Virtual Assistant who keeps marketing, CRM and client follow-up running so business owners can spend their time closing. I currently handle marketing for two companies, including leading marketing for a US construction company, and I've managed CRMs, smart plans and campaigns for real estate teams. I build automations with n8n and Claude Code, edit short-form video and design on-brand graphics. Three years as a teacher and department coordinator gave me clear communication and organization; customer service for Canadian clients made me detail-oriented and client-first.</p>
   <div class="grid g3">
     <div class="card"><div class="num">01</div><h3>Workflow Automation</h3><p>Connecting apps and websites with APIs, HTTP requests and AI agents in n8n.</p></div>
     <div class="card"><div class="num">02</div><h3>CRM Management</h3><p>Lofty, GoHighLevel and spreadsheets: pipelines, tags, smart plans and clean data.</p></div>
@@ -211,51 +272,29 @@ footer{padding:28px 0;background:#141414;color:#cfc6b4;font-size:13px;text-align
   <p class="lead">Real workflows I designed and built. Click any image to see it full size.</p>
 
   <div class="proj">
-    <a class="shot" href="assets/img/wf-contractor-inquiry.webp" target="_blank" rel="noopener"><img src="assets/img/wf-contractor-inquiry.webp" width="1800" height="639" loading="lazy" decoding="async" alt="AI inquiry desk workflow in n8n"></a>
+    <a class="shot" href="assets/img/wf-egs-client-search.webp" target="_blank" rel="noopener"><img src="assets/img/wf-egs-client-search.webp" width="1800" height="612" loading="lazy" decoding="async" alt="EGS Client Search lead generation workflow in n8n"></a>
     <div>
-      <h3>AI Inquiry Desk for a Contractor</h3>
+      <h3>EGS Client Search</h3>
       <ul>
-        <li><b>Problem:</b> project inquiries from Instagram get lost or answered late.</li>
-        <li><b>Built:</b> a Google Form feeds n8n; 3 AI agents score each inquiry, draft a personal reply and write a shift briefing.</li>
-        <li><b>Result:</b> one click per shift turns every new inquiry into a prioritized, ready-to-send reply in a shared spreadsheet.</li>
+        <li><b>Problem:</b> a client needed a steady flow of targeted leads, not a long list of cold names.</li>
+        <li><b>Built:</b> a 41-step n8n workflow that finds local businesses and job posts, skips leads already in the sheet, finds an email on each website, then has AI score every lead and draft a first message.</li>
+        <li><b>Result:</b> about 10 highly qualified leads a week, depending on how tight the filters are, saved to Google Sheets with Gmail drafts ready to send.</li>
+        <li><b>Honest note:</b> I built this one together with Claude Code through its n8n MCP connection. I set the goal and the rules and checked every step; Claude helped me build it much faster.</li>
       </ul>
-      <div class="chips"><span class="chip y">Multi-agent</span><span class="chip">OpenAI</span><span class="chip">Google Sheets</span><span class="chip">Merge / dedupe</span></div>
+      <div class="chips"><span class="chip y">Lead generation</span><span class="chip y">Claude Code + MCP</span><span class="chip">OpenAI</span><span class="chip">Google Sheets</span><span class="chip">Gmail</span></div>
     </div>
   </div>
 
-  <div class="proj">
-    <a class="shot" href="assets/img/wf-speed-to-lead.webp" target="_blank" rel="noopener"><img src="assets/img/wf-speed-to-lead.webp" width="1800" height="630" loading="lazy" decoding="async" alt="Real estate speed-to-lead workflow in n8n"></a>
-    <div>
-      <h3>Real Estate Speed-to-Lead</h3>
-      <ul>
-        <li><b>Problem:</b> agents lose leads that wait hours for a reply.</li>
-        <li><b>Built:</b> a lead form and webhook into an AI analyst that scores hot, warm or cold, filters spam and writes a call script; a second agent replies in the lead's own language.</li>
-        <li><b>Result:</b> every lead is logged to the CRM sheet and answered within a minute; hot leads trigger a "call now" alert.</li>
-      </ul>
-      <div class="chips"><span class="chip y">AI agents</span><span class="chip">Webhooks</span><span class="chip">Gmail</span><span class="chip">CRM</span></div>
-    </div>
-  </div>
-
-  <div class="proj">
-    <a class="shot" href="assets/img/wf-job-hunter.webp" target="_blank" rel="noopener"><img src="assets/img/wf-job-hunter.webp" width="1800" height="349" loading="lazy" decoding="async" alt="Multi-agent job lead workflow in n8n"></a>
-    <div>
-      <h3>Multi-Agent Lead Hunter</h3>
-      <ul>
-        <li><b>Built:</b> scheduled Google searches feed a team of 4 agents: a Qualifier, a Researcher (web search + think tool), a Copywriter and a Reviewer.</li>
-        <li><b>Result:</b> only on-niche opportunities reach the sheet, each with a researched, edited, ready-to-send application.</li>
-      </ul>
-      <div class="chips"><span class="chip y">4 AI agents</span><span class="chip">Web search</span><span class="chip">HTTP API</span><span class="chip">Structured output</span></div>
-    </div>
-  </div>
+  <p class="lead">These next two I built by hand, node by node, no AI co-pilot. Think of them as my "I know what's under the hood" proof (and yes, I dragged every one of those little boxes myself).</p>
 
   <div class="grid g2">
     <div class="card" style="padding:0;overflow:hidden">
       <a href="assets/img/wf-rag-chatbot.webp" target="_blank" rel="noopener"><img src="assets/img/wf-rag-chatbot.webp" width="1019" height="703" loading="lazy" decoding="async" alt="RAG chatbot workflow in n8n"></a>
-      <div style="padding:20px"><h3>RAG Knowledge Chatbot</h3><p>A chat agent with memory that answers questions from your own documents through a Pinecone vector store.</p></div>
+      <div style="padding:20px"><h3>RAG Knowledge Chatbot</h3><p>A chat agent with memory that answers questions using only your own documents, pulled from a Pinecone vector database. Like a coworker who actually read the handbook.</p></div>
     </div>
     <div class="card" style="padding:0;overflow:hidden">
       <a href="assets/img/wf-pinecone.webp" target="_blank" rel="noopener"><img src="assets/img/wf-pinecone.webp" width="1014" height="647" loading="lazy" decoding="async" alt="Document ingestion to Pinecone workflow in n8n"></a>
-      <div style="padding:20px"><h3>Auto Document Ingestion</h3><p>New files in Google Drive are split, embedded with OpenAI and stored in Pinecone automatically, so the chatbot is always up to date.</p></div>
+      <div style="padding:20px"><h3>Auto Document Ingestion</h3><p>Drop a file in Google Drive and it gets split, embedded and stored in Pinecone on its own, so the chatbot always knows the latest version. No more "which file is the final final one?"</p></div>
     </div>
   </div>
 </div></section>
@@ -309,7 +348,7 @@ footer{padding:28px 0;background:#141414;color:#cfc6b4;font-size:13px;text-align
   <p class="lead">Real feedback from US real estate clients.</p>
   <div class="grid" style="gap:28px">
     <div class="card tcard">
-      <div class="tvid"><video controls preload="none" playsinline poster="assets/video/testimonial-1.webp" width="720" height="600"><source src="assets/video/testimonial-1.mp4" type="video/mp4"></video></div>
+      <div class="tvid"><video controls preload="none" playsinline poster="assets/video/testimonial-1.webp" width="720" height="404"><source src="assets/video/testimonial-1.mp4" type="video/mp4"></video></div>
       <div><blockquote>He's helped us migrate those contacts… he's been super helpful just helping us think through all of those things so that we can go ahead and execute them.</blockquote><div class="who">Real estate team owners, USA · CRM migration &amp; smart plans</div></div>
     </div>
     <div class="card tcard">
@@ -326,8 +365,8 @@ footer{padding:28px 0;background:#141414;color:#cfc6b4;font-size:13px;text-align
       <h2 style="margin-bottom:28px">Where I've <em>worked</em>.</h2>
       <div class="xp">
         <div><b>Marketing Assistant</b><span>Elevation Global Solutions (EGS) · Present</span><p>Marketing content, client testimonial and webinar reels, and automations.</p></div>
-        <div><b>Virtual Assistant, Marketing</b><span>Construction company (USA) · Present</span><p>Marketing support, content and lead-handling systems.</p></div>
-        <div><b>Real Estate Virtual Assistant</b><span>May 2026 – Present · Part-time</span><p>CRM management, smart plans and digital campaigns, graphic design, blogs, and building and managing the client's website.</p></div>
+        <div><b>Marketing Lead</b><span>US construction company (name under NDA) · Present</span><p>Lead the marketing: content, campaigns and lead-handling systems.</p></div>
+        <div><b>Real Estate Virtual Assistant</b><span>Harris Homes · May 2026 – Present · Part-time</span><p>CRM management, smart plans and digital campaigns, graphic design, blogs, and building and managing the client's website.</p></div>
         <div><b>Private English Tutor</b><span>Jun 2024 – Apr 2026</span><p>Grades 4–6 and junior high school.</p></div>
         <div><b>Teacher &amp; Department Coordinator</b><span>The Mary Bree Village Montessori School · 2021 – 2025</span><p>Taught 34 students; promoted to coordinate the Upper Elementary department and train new teachers.</p></div>
         <div><b>Logistics Operations Associate</b><span>Shopee Xpress · Jun 2023 – Jul 2024</span><p>Sorting, routing and returns under tight operational deadlines.</p></div>
@@ -373,7 +412,7 @@ footer{padding:28px 0;background:#141414;color:#cfc6b4;font-size:13px;text-align
 (() => {
   const cv = document.getElementById('game'), ctx = cv.getContext('2d'), btn = document.getElementById('gameBtn');
   const S = 4, H = 180, REACH = 72, SPEED = 190, JUMP = 520, GRAV = 1300;
-  const pal = {H:'#8a8f98',S:'#f1c27d',K:'#141414',R:'#e73213',Y:'#f5c518',B:'#3b2a1a',L:'#4f4a42',G:'#7fa36b',D:'#3d5a2e',T:'#5b6e8c',P:'#4a3f35',V:'#3a2e4a'};
+  const pal = {H:'#8a8f98',S:'#f1c27d',K:'#141414',R:'#c15334',Y:'#f5c518',B:'#3b2a1a',L:'#4f4a42',G:'#7fa36b',D:'#3d5a2e',T:'#5b6e8c',P:'#4a3f35',V:'#3a2e4a'};
   const hero = ['..HHHHHH..','.HHHHHHHH.','.HHSSSSHH.','..SSKSSK..','..SSSSSS..','...SSSS...','.RRRRRRRR.','SRRYRRYRRS','SRRRRRRRRS','.RRBBBBRR.','..LLLLLL..','..LL..LL..','..LL..LL..','.BBB..BBB.'];
   const duck = ['..HHHHHH..','.HHHHHHHH.','.HHSSSSHH.','..SSKSSK..','.RRRRRRRR.','SRRYRRYRRS','.RRBBBBRR.','.LLL..LLL.','BBBB..BBBB'];
   const zTop = ['...GGGG...','..GGGGGG..','..GKGGKG..','..GGGGGG..','...GDDG...','..TTTTTT..','GGGGTTTT..','..TTTTTT..','..TTTTTT..','..PPPPPP..'];
